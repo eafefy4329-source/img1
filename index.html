@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Processing Lab · Sessions 04–07</title>
+<meta name="description" content="The original Python code of four multimedia sessions, explained step by step and run on your own picture, right in the browser.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="scene" aria-hidden="true"><div class="cube"><i>R</i><i>G</i><i>B</i><i>C</i><i>M</i><i>Y</i></div></div>
+  <p class="eyebrow" id="course"></p>
+  <h1>Image Processing Lab</h1>
+  <p class="lead" id="subtitle"></p>
+  <p class="pill" id="status">Runs in your browser &middot; no server needed</p>
+</header>
+
+<main id="main">
+  <section class="card upload" id="drop" aria-labelledby="up-title">
+    <img id="preview" alt="The picture used by every session" width="150" height="112">
+    <div>
+      <h2 id="up-title">Your picture</h2>
+      <p>Every session runs on this picture. Drop an image here or choose one from your device.</p>
+      <div class="row">
+        <label class="btn">Choose image<input type="file" id="pick" accept="image/*" hidden></label>
+        <button class="btn btn--alt" id="sample" type="button">Use sample</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabbar"><nav id="tabs" role="tablist" aria-label="Sessions"></nav></div>
+
+  <section class="card session-head">
+    <div><h2 id="t"></h2><a id="src" target="_blank" rel="noopener"></a></div>
+    <button class="btn" id="all" type="button">Run all</button>
+  </section>
+
+  <div id="lab-host"></div>
+  <div id="sections"></div>
+</main>
+
+<footer>
+  <p>Prepared by <b id="who"></b> &middot; <span id="prof"></span> &middot; <span id="uni"></span></p>
+</footer>
+
+<dialog id="viewer" aria-label="Enlarged result"><img alt=""><p></p></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Self-check: names the missing file if the repository was not uploaded completely.
+(function () {
+  const need = {'data.js': typeof SES, 'engine.js': typeof JS, 'lab.js': typeof LAB, 'app.js': window.__appReady ? 'ok' : 'undefined'};
+  const miss = Object.keys(need).filter(k => need[k] === 'undefined');
+  if (miss.length) { const d = document.createElement('div'); d.className = 'alert'; d.textContent = 'Missing or broken files in js/: ' + miss.join(', ') + ' - upload the whole project, keeping the folders.'; document.body.prepend(d); }
+})();
+</script>
+</body>
+</html>
